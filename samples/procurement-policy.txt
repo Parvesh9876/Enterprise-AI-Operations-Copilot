@@ -1,0 +1,20 @@
+Section 1 — Procurement Approval Thresholds
+Purchase orders up to INR 50,000 may be approved by a Department Manager.
+Purchase orders between INR 50,001 and INR 2,50,000 require Finance Manager approval.
+Purchase orders above INR 2,50,000 require Vice President (Finance) approval before issuance.
+
+Section 2 — Competitive Bidding
+Any single purchase exceeding INR 1,00,000 must obtain at least three written vendor quotations before selecting a supplier, unless classified as a sole-source emergency procurement approved by the VP of Operations.
+
+Section 3 — Three-Way Matching
+Before approving any vendor invoice for payment, accounts payable must perform a three-way match comparing:
+1. The approved Purchase Order (PO).
+2. The Goods Receipt Note (GRN) confirming warehouse receipt.
+3. The Supplier Invoice amount, quantity, and tax terms.
+Invoices failing three-way matching are held in MANUAL REVIEW until discrepancies are resolved.
+
+Section 4 — Vendor Onboarding
+New vendors must submit GST registration details, PAN documentation, and signed NDA terms prior to issuing their first purchase order. Bank account verification is handled strictly by the Treasury team in an isolated vault.
+
+Section 5 — Emergency Purchases
+Emergency operational purchases may bypass the three-quote requirement only with written post-facto justification submitted within 5 business days to Procurement and Finance.

@@ -1,0 +1,14 @@
+Section 1 — Data Classification
+Company records are classified into three tiers: Public, Internal, and Restricted. Supplier bank account numbers, API keys, credentials, and payroll records are classified as Restricted and must never appear in general AI reports or exports.
+
+Section 2 — Access Control and Least Privilege
+Analytics and AI reporting integrations must use read-only database credentials limited to approved summary views. Write, delete, and DDL permissions are strictly prohibited for automated reporting assistants.
+
+Section 3 — Document Retention
+Financial invoices, purchase orders, and approved audit logs must be retained for 8 years in immutable storage. Temporary draft exports must be purged within 30 days.
+
+Section 4 — Incident Response
+Suspected unauthorized data access, credential exposure, or prompt-injection attempts targeting finance systems must be reported to the Security team within 2 hours of detection.
+
+Section 5 — Third-Party AI Governance
+Only approved synthetic or anonymized datasets may be sent to external LLM evaluation environments. Production customer financial documents require formal data processing agreements prior to ingestion.

@@ -1,0 +1,14 @@
+Section 1 — Vendor payment
+Standard payment is due within 30 calendar days of invoice approval, unless the contract specifies another term.
+
+Section 2 — Exception review
+Any invoice discrepancy requires manual review before payment approval. Discrepancies must never be approved automatically.
+
+Section 3 — Reports
+Finance managers may view supplier outstanding balances. Reports must not include sensitive bank account information.
+
+Section 4 — Reminders
+Draft supplier payment reminders require reviewer approval before any communication is queued or sent.
+
+Section 5 — Data handling
+Only approved personnel may access finance data. All uploaded documents are fictional demo policies and not legal guidance.

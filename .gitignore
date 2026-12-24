@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment & secrets
+.env
+.env.local
+server/.env
+client/.env
+*.pem
+
+# Build outputs
+client/dist/
+dist/
+coverage/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local model cache
+.cache/
+server/.cache/
+
+# Uploads (temp local files if any)
+server/uploads/

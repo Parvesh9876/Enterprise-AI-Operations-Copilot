@@ -1,0 +1,7 @@
+Section 1 — Purchase order status
+PROCESSING means an order has been accepted by the supplier and is being prepared.
+DISPATCHED means the goods are currently in transit to the receiving location.
+RECEIVED means goods have been recorded at the warehouse.
+
+Section 2 — Delivery exceptions
+Escalate delayed deliveries to procurement if goods are not received by the expected delivery date.
