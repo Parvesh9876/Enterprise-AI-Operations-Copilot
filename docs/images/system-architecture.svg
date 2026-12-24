@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="660" fill="#ffffff"/>
+  <rect x="16" y="16" width="1068" height="628" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="550" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">EnterpriseFlow AI — System Architecture</text>
+  <text x="550" y="76" text-anchor="middle" font-size="13" fill="#64748b">Multi-Source Enterprise Copilot · Read-Only SQL · Local MiniLM RAG (pgvector) · Simulated ERP</text>
+
+  <!-- Layer 1: React Frontend -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="98" width="880" height="86" rx="12" fill="#0f172a"/>
+  </g>
+  <text x="550" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">React Enterprise Workspace (Vite + Tailwind CSS v4)</text>
+  <g font-size="11.5" font-weight="600" text-anchor="middle">
+    <rect x="148" y="140" width="144" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="220" y="158" fill="#e2e8f0">AI Workspace</text>
+    <rect x="310" y="140" width="148" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="384" y="158" fill="#e2e8f0">Knowledge Base</text>
+    <rect x="476" y="140" width="148" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="550" y="158" fill="#e2e8f0">Data Explorer</text>
+    <rect x="642" y="140" width="148" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="716" y="158" fill="#e2e8f0">ERP Sandbox</text>
+    <rect x="808" y="140" width="144" height="28" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="880" y="158" fill="#e2e8f0">Activity Logs</text>
+  </g>
+
+  <!-- Arrow Frontend -> Backend -->
+  <line x1="550" y1="184" x2="550" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="562" y="191" width="110" height="20" rx="6" fill="#e2e8f0"/>
+  <text x="617" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">HTTP / JSON</text>
+
+  <!-- Layer 2: Express Backend & Orchestrator -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="224" width="880" height="106" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <rect x="110" y="224" width="880" height="30" rx="10" fill="#2563eb"/>
+  <rect x="110" y="242" width="880" height="12" fill="#2563eb"/>
+  <text x="550" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Node.js + Express Backend (ES Modules) · API &amp; Request Tracing</text>
+
+  <rect x="160" y="268" width="460" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="390" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Agent Orchestrator (agent.service.js)</text>
+  <text x="390" y="305" text-anchor="middle" font-size="11" fill="#1d4ed8">Bounded loop · Max 4 rounds · Max 6 tool calls · 6-turn memory</text>
+
+  <rect x="650" y="268" width="290" height="46" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="795" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Switchable LLM Provider</text>
+  <text x="795" y="305" text-anchor="middle" font-size="11" fill="#0f766e">Gemini (3.5-flash-lite)  |  Groq SDK</text>
+
+  <!-- Arrows Backend -> 3 Tools -->
+  <line x1="250" y1="330" x2="250" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="550" y1="330" x2="550" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="850" y1="330" x2="850" y2="368" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Branch 1: SQL Tool -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="372" width="280" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  </g>
+  <text x="250" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">SQL Tool (queryBusinessData)</text>
+  <text x="250" y="415" text-anchor="middle" font-size="11.5" fill="#334155">Zod QueryPlan → Fixed SQL Templates</text>
+  <text x="250" y="432" text-anchor="middle" font-size="10.5" fill="#1d4ed8">No free-form SQL · BIGINT paise</text>
+
+  <line x1="250" y1="444" x2="250" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="110" y="478" width="280" height="74" rx="10" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+  </g>
+  <text x="250" y="503" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">PostgreSQL 16 (Read-Only)</text>
+  <text x="250" y="522" text-anchor="middle" font-size="11" fill="#475569">Role: report_user (SELECT only)</text>
+  <text x="250" y="539" text-anchor="middle" font-size="10.5" fill="#64748b">analytics.* views · 5s timeout</text>
+
+  <!-- Branch 2: RAG Tool -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="372" width="280" height="72" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+  </g>
+  <text x="550" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">RAG Tool (searchKnowledgeBase)</text>
+  <text x="550" y="415" text-anchor="middle" font-size="11.5" fill="#334155">Local MiniLM (384-dim embeddings)</text>
+  <text x="550" y="432" text-anchor="middle" font-size="10.5" fill="#0f766e">Section chunking · SHA-256 hash</text>
+
+  <line x1="550" y1="444" x2="550" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="410" y="478" width="280" height="74" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  </g>
+  <text x="550" y="503" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">pgvector v0.8.0 (Vector DB)</text>
+  <text x="550" y="522" text-anchor="middle" font-size="11" fill="#475569">Cosine search · READY docs FIRST</text>
+  <text x="550" y="539" text-anchor="middle" font-size="10.5" fill="#64748b">documents &amp; document_chunks</text>
+
+  <!-- Branch 3: ERP Tool -->
+  <g filter="url(#shadow)">
+    <rect x="710" y="372" width="280" height="72" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  </g>
+  <text x="850" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">API Tool (ERP Lookups)</text>
+  <text x="850" y="415" text-anchor="middle" font-size="11.5" fill="#334155">getPurchaseOrderStatus / Supplier</text>
+  <text x="850" y="432" text-anchor="middle" font-size="10.5" fill="#b45309">3s timeout · Zod schema check</text>
+
+  <line x1="850" y1="444" x2="850" y2="474" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="710" y="478" width="280" height="74" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  </g>
+  <text x="850" y="503" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Mock ERP REST API</text>
+  <text x="850" y="522" text-anchor="middle" font-size="11" fill="#475569">Isolated /mock-erp endpoints</text>
+  <text x="850" y="539" text-anchor="middle" font-size="10.5" fill="#b45309">Labeled: SIMULATED_ERP</text>
+
+  <!-- Security & Observability Bar -->
+  <rect x="110" y="572" width="880" height="48" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="550" y="593" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">SECURITY &amp; OBSERVABILITY LAYER</text>
+  <text x="550" y="610" text-anchor="middle" font-size="11" fill="#475569">Least-Privilege DB Roles (app_user / report_user)  ·  Server-Verified Citations  ·  Prompt-Injection Defense  ·  tool_runs Audit Log</text>
+</svg>

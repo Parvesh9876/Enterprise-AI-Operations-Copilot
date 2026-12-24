@@ -36,22 +36,22 @@ EnterpriseFlow AI provides **one natural-language workspace** where employees as
 
 ## 3. Architecture
 
-```text
-React Enterprise Workspace (Vite + Tailwind CSS v4)
-                 │
-            HTTP / JSON
-                 │
-     Express Backend (ES Modules)
-                 │
-  Agent Orchestrator (Gemini / Groq Tool Calling)
-     /           │            \
- SQL Tool     RAG Tool      ERP Tool
-    │            │             │
-Read-only    Local MiniLM   Mock REST
-DB pool      + pgvector     /mock-erp
-    │            │
-PostgreSQL 16 + pgvector v0.8.0
-```
+![EnterpriseFlow AI System Architecture](images/system-architecture.svg)
+
+### Deep-Dive Flows
+- **RAG Pipeline (Ingestion & Retrieval):**
+
+![EnterpriseFlow AI Two-Phase RAG Pipeline](images/rag-pipeline.svg)
+
+- **Safe Business Query (Text-to-SQL & Read-Only DB Boundary):**
+
+![EnterpriseFlow AI Safe SQL Security Flow](images/sql-security-flow.svg)
+
+- **Bounded Agent Orchestration Loop:**
+
+![EnterpriseFlow AI Bounded Agent Orchestration Loop](images/agent-orchestration-flow.svg)
+
+See [docs/architecture.md](architecture.md) for the full technical breakdown and security boundaries.
 
 ---
 
