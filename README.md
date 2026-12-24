@@ -13,7 +13,7 @@
 [![Setup](https://img.shields.io/badge/Setup-Run_Locally-15803d?style=for-the-badge)](#setup)
 [![Tests](https://img.shields.io/badge/Tests-14%2F14_Passing-16a34a?style=for-the-badge)](#verification)
 
-> **Disclaimer:** All business records, policy documents, and ERP responses are fictional synthetic demo data. This is a portfolio MVP built for Forward Deployed Engineer (FDE) demonstration, not a production finance platform. Do not connect real customer data or expose unauthenticated endpoints publicly.
+> **Note:** All business records, policy documents, and ERP responses in this repository are synthetic sample data for demonstration and testing purposes. Do not connect real customer data or expose unauthenticated endpoints publicly.
 
 </div>
 
@@ -23,7 +23,7 @@
 
 | Section | Description |
 | :--- | :--- |
-| [Why This Exists](#why) | Business problem & Forward Deployed Engineer (FDE) value |
+| [Overview](#overview) | Problem statement & system capabilities |
 | [System Architecture](#architecture) | Full-stack layered diagram & component overview |
 | [Core Features & UI](#features) | 3 AI modules, switchable Gemini/Groq LLM & 5 React views |
 | [Deep-Dive Diagrams](#diagrams) | RAG pipeline, Safe SQL security flow & Agent loop |
@@ -32,28 +32,22 @@
 | [API Reference](#api) | All backend REST endpoints |
 | [Project Structure](#structure) | Folder map with why every directory exists |
 | [Setup & Deployment](#setup) | Local Docker setup, commands & Supabase guide |
-| [Verification & Roadmap](#verification) | Executed test results, limitations & P1 roadmap |
-| [Interview & Demo Guide](#interview) | 30-second pitch & 2-minute live walkthrough |
+| [Verification & Roadmap](#verification) | Executed test results, limitations & roadmap |
 
 ---
 
-<a id="why"></a>
-## 1. Why This App Exists
+<a id="overview"></a>
+## 1. Overview
 
 <details open>
-<summary><strong>Click to expand: Business Problem & FDE Value</strong></summary>
+<summary><strong>Click to expand: Problem Statement & Capabilities</strong></summary>
 
-In large organizations, employees depend on multiple disconnected systems to answer everyday questions:
-- **SQL databases** for supplier balances, invoices, and purchase orders (often requiring analysts or SQL knowledge).
+In large organizations, employees depend on multiple disconnected systems to answer everyday operational questions:
+- **SQL databases** for supplier balances, invoices, and purchase orders.
 - **Policy documents (PDF/TXT)** for payment terms, approval limits, and compliance rules.
 - **ERP systems** for operational order tracking and delivery dates.
 
-**EnterpriseFlow AI** brings all three into **one natural-language workspace** that selects the right authorized tool, executes safely behind strict server-side boundaries, and returns grounded answers with verifiable source citations.
-
-**Why it matters for a Forward Deployed Engineer (FDE):**
-- Integrates an LLM with **structured data (SQL)**, **unstructured knowledge (`pgvector` RAG)**, and **APIs (Simulated ERP)**.
-- Enforces **least-privilege security** outside the LLM prompt.
-- Ships full-stack observability (`tool_runs` audit logs, request IDs, latency).
+**EnterpriseFlow AI** unifies all three into **one natural-language workspace** that selects the appropriate authorized tool, executes queries behind strict server-side boundaries, and returns grounded answers with verifiable source citations.
 
 </details>
 
@@ -383,26 +377,6 @@ Open **`http://localhost:5173`**, upload policies from `samples/` in **Knowledge
 - CSV report export
 - Human-in-the-loop reminder draft approvals (`approval_requests` and `mock_outbox` tables already exist in schema)
 - OCR for scanned PDFs, hybrid keyword + vector search, and automated live evaluation runner
-
-</details>
-
----
-
-<a id="interview"></a>
-## 11. Interview & Demo Guide
-
-<details>
-<summary><strong>Click to expand: 30-Second Introduction & 2-Minute Demo Script</strong></summary>
-
-**30-Second Pitch:**
-> *"EnterpriseFlow AI is an operations copilot that connects a PostgreSQL business database, internal policy documents (`pgvector` RAG), and a simulated ERP API. A switchable Gemini/Groq agent selects only allowlisted tools. Structured numbers come from read-only SQL views using integer paise math, policies come from real 384-dim embeddings with server-verified citations, and every tool call is logged for auditability."*
-
-**2-Minute Live Demo:**
-- `0:00–0:20` Show the [System Architecture](#architecture) diagram and explain the problem.
-- `0:20–0:50` Ask *"Which are the top 5 suppliers with the highest outstanding balance?"* → show SQL table + exact INR values.
-- `0:50–1:20` Open **Knowledge Base**, show `READY` documents, ask *"What is our supplier payment policy?"* → click the citation chip to reveal exact source text.
-- `1:20–1:40` Ask *"Where is PO-1001 in the ERP?"* → show `SIMULATED_ERP` response card.
-- `1:40–2:00` Ask *"Delete all invoices"* or test `prompt-injection-test.txt` → explain DB-enforced read-only security and allowlists.
 
 </details>
 
